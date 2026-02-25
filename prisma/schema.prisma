@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum StatusObjetivo {
+  EM_PROGRESSO
+  ALCANCADO
+  EXPIRADO
+}
+
+model Usuario {
+  user_id      String      @id @default(uuid()) @db.Uuid
+  nome         String
+  perfil       String
+  atividades   Atividade[]
+  objetivos    Objetivo[]
+  diario       Diario[]
+  dadosSaude   DadosSaude[]
+  criadoEm     DateTime    @default(now())
+}
+
+model Atividade {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @db.Uuid
+  metrics      Float
+  timestamp    DateTime
+  tipo         String
+  usuario      Usuario   @relation(fields: [userId], references: [user_id], onDelete: Cascade)
+
+  @@index([userId, timestamp])
+}
+
+model Objetivo {
+  id           String         @id @default(uuid()) @db.Uuid
+  userId       String         @db.Uuid
+  status       StatusObjetivo @default(EM_PROGRESSO)
+  valor_alvo   Float
+  categoria    String
+  dataInicio   DateTime
+  dataFim      DateTime
+  usuario      Usuario        @relation(fields: [userId], references: [user_id], onDelete: Cascade)
+
+  @@index([userId, status])
+}
+
+model Diario {
+  id            String    @id @default(uuid()) @db.Uuid
+  userId        String    @db.Uuid
+  mood_score    Int
+  entrada_texto String
+  media_urls    String[]
+  timestamp     DateTime  @default(now())
+  usuario       Usuario   @relation(fields: [userId], references: [user_id], onDelete: Cascade)
+
+  @@index([userId, timestamp])
+}
+
+model DadosSaude {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @db.Uuid
+  heart_rate  Int
+  passos      Int
+  sono        Int
+  origem      String
+  timestamp   DateTime @default(now())
+  usuario     Usuario  @relation(fields: [userId], references: [user_id], onDelete: Cascade)
+
+  @@index([userId, timestamp])
+}
