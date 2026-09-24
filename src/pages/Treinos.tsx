@@ -228,7 +228,7 @@ export default function Treinos() {
                       {recorde.cargaKg} kg × {recorde.reps} reps · {formatarDataBR(recorde.data)}
                     </p>
                   </div>
-                  <EtatiquetaRm umRm={recorde.umRmEstimado} />
+                  <EtiquetaRm umRm={recorde.umRmEstimado} />
                 </div>
               ))
           )}
@@ -338,6 +338,6 @@ export default function Treinos() {
   );
 }
 
-function EtatiquetaRm({ umRm }: { umRm: number }) {
+function EtiquetaRm({ umRm }: { umRm: number }) {
   return <Etiqueta cor="azul">1RM ~{umRm} kg</Etiqueta>;
 }

@@ -17,6 +17,7 @@ import Conquistas from '@/pages/Conquistas';
 import Calculadoras from '@/pages/Calculadoras';
 import Config from '@/pages/Config';
 import Mais from '@/pages/Mais';
+import App from '@/App';
 
 const perfil: NovoPerfil = {
   nome: 'Rafael Lima',
@@ -179,6 +180,30 @@ describe('renderização das telas (smoke test)', () => {
     const html = renderizar(createElement(Mais), '/mais');
     expect(html).toContain('Mais');
     expect(html).toContain('Resumo do seu perfil');
+  });
+
+  it('mostra o onboarding no primeiro acesso e o painel depois de criar o perfil', () => {
+    // primeiro acesso: sem perfil, o app inteiro exibe o onboarding
+    const semPerfil = renderizar(createElement(App), '/');
+    expect(semPerfil).toContain('Seu plano personalizado em 2 minutos');
+
+    // após criar o perfil, o shell aparece com navegação e painel
+    popularDados();
+    const comPerfil = renderizar(createElement(App), '/');
+    expect(comPerfil).toContain('Vida Integrada');
+    expect(comPerfil).toContain('Painel');
+    expect(comPerfil).toContain('Rafael');
+    expect(comPerfil).toContain('Treino de hoje');
+  });
+
+  it('navega para todas as rotas principais sem quebrar', () => {
+    popularDados();
+    const rotas = ['/painel', '/treinos', '/nutricao', '/progresso', '/plano-semanal', '/exercicios', '/revisoes', '/dicas', '/conquistas', '/calculadoras', '/config', '/mais'];
+    for (const rota of rotas) {
+      const html = renderizar(createElement(App), rota);
+      expect(html.length).toBeGreaterThan(500);
+      expect(html).not.toContain('Something went wrong');
+    }
   });
 
   it('todas as telas funcionam em modo claro e escuro', () => {
