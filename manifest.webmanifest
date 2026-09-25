@@ -1,0 +1,63 @@
+{
+  "name": "Vida Integrada",
+  "short_name": "Vida Integrada",
+  "description": "Aplicativo completo de gestão pessoal, saúde, hábitos, finanças e produtividade. Desenvolvido Pela marca Tech Infinity Soluções.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d16",
+  "theme_color": "#0f766e",
+  "lang": "pt-BR",
+  "categories": ["lifestyle", "productivity", "health", "finance"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Visão Geral",
+      "short_name": "Início",
+      "description": "Abrir o painel 360°",
+      "url": "/#dashboard",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Hábitos e Rotinas",
+      "short_name": "Hábitos",
+      "description": "Acompanhar hábitos diários",
+      "url": "/#habitos",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Saúde e Bem-estar",
+      "short_name": "Saúde",
+      "description": "Registrar água, sono e humor",
+      "url": "/#saude",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Finanças Pessoais",
+      "short_name": "Finanças",
+      "description": "Gerenciar receitas e despesas",
+      "url": "/#financas",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
